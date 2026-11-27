@@ -1,0 +1,45 @@
+-- ============================================================================
+-- Question 1: Creating a Complete Database Backup
+-- ============================================================================
+-- Command to run in your system terminal (e.g., Git Bash):
+-- mysqldump -u root -p sales > sales_backup.sql
+--
+-- Explanation of the command:
+-- - `mysqldump`: MySQL's command-line utility that exports database schema and
+--   data into a SQL dump script.
+-- - `-u root`: Connects to the MySQL server using the `root` user account.
+-- - `-p`: Prompts interactively for the `root` password so it is not typed in
+--   plain text on the command line.
+-- - `sales`: Specifies the target database to back up.
+-- - `> sales_backup.sql`: Redirects the generated SQL output into a file named
+--   `sales_backup.sql` in your current working directory.
+--
+-- Why regular database backups are important:
+-- Regular backups protect against data loss caused by accidental deletions or
+-- updates, failed schema/application changes, hardware or storage failures,
+-- software bugs, and ransomware or security incidents. They allow you to
+-- restore a known good state and support business continuity and disaster
+-- recovery.
+
+
+-- ============================================================================
+-- Question 2: Backing Up All Databases
+-- ============================================================================
+-- Command to run in your system terminal (e.g., Git Bash):
+-- mysqldump -u root -p --all-databases > all_databases_backup.sql
+--
+-- Explanation of the command:
+-- - `--all-databases`: Instructs `mysqldump` to export every database on the
+--   MySQL server (including `sales` and other application/system schemas),
+--   complete with `CREATE DATABASE` and `USE` statements.
+-- - `-u root`: Authenticates as the `root` MySQL user.
+-- - `-p`: Prompts for the database password securely.
+-- - `> all_databases_backup.sql`: Writes the full server dump into
+--   `all_databases_backup.sql`.
+--
+-- Why backing up all databases is important before migrating to another server:
+-- A server migration moves the entire MySQL environment rather than just a
+-- single database. Exporting all databases ensures related schemas, lookup/
+-- reference tables, and supporting databases are not left behind, reduces the
+-- risk of missing dependencies after cutover, and provides a full fallback
+-- snapshot if something goes wrong during migration.
